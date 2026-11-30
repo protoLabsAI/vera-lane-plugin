@@ -1,0 +1,7 @@
+# Test-only deps — the host (protoAgent) provides langchain-core at runtime.
+langchain-core>=0.2
+fastapi>=0.110
+pyyaml>=6
+pytest>=8
+# Pinned: an unpinned ruff drifts with new releases. Bump deliberately.
+ruff==0.15.10
