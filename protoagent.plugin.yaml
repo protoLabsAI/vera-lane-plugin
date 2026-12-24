@@ -2,15 +2,15 @@ id: vera-lane
 name: Vera lane
 version: 0.1.0
 description: >-
-  One agent tool, vera_lane, that reports or switches Vera's (the fleet QA reviewer's) model
+  One agent tool, vera_lane, that reports or switches a QA reviewer agent's model
   lane between local (protolabs/smart) and cloud (Claude Sonnet 5.5 + DeepSeek), live over her
-  operator API. Vera's URL and bearer come from this hub's paired remote record (remotes.json);
+  operator API. The reviewer's URL and bearer come from this hub's paired remote record (remotes.json);
   nothing is stored here.
 enabled: false
 repository: https://github.com/protoLabsAI/vera-lane-plugin
 min_protoagent_version: "0.250.0"
 config_section: vera_lane
 capabilities:
-  network: true            # Vera's operator API at the paired remote's URL
+  network: true            # the reviewer's operator API at the paired remote's URL
 config:
-  remote_id: vera-b8bb      # the fleet remote id whose URL + stored token reach Vera
+  remote_id: vera-b8bb      # the fleet remote id whose URL + stored token reach the reviewer
