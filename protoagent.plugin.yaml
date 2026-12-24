@@ -3,7 +3,7 @@ name: Vera lane
 version: 0.1.0
 description: >-
   One agent tool, vera_lane, that reports or switches a QA reviewer agent's model
-  lane between local (protolabs/smart) and cloud (Claude Sonnet 5.5 + DeepSeek), live over her
+  lane between local (protolabs/smart) and cloud (Claude Sonnet 5.5 + DeepSeek), live over its
   operator API. The reviewer's URL and bearer come from this hub's paired remote record (remotes.json);
   nothing is stored here.
 enabled: false
