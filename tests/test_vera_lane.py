@@ -32,6 +32,16 @@ def test_lane_of_treats_missing_or_blank_section_as_empty(plugin):
     assert plugin._lane_of(cfg) == "local"
 
 
+def test_panel_model_and_endpoint_always_move_together(plugin):
+    """The Claude endpoint serves Claude ids only, and exists only on the cloud lane."""
+    local, cloud = (plugin.LANES[k]["pr_reviewer"] for k in ("local", "cloud"))
+    assert local.keys() == cloud.keys() == {"model", "gateway_base_url", "gateway_api_key_env"}
+    assert not any(local.values())
+    assert cloud["model"].startswith("claude-") and "anthropic-oauth" in cloud["gateway_base_url"]
+    stale = {**json.loads(json.dumps(plugin.LANES["local"])), "pr_reviewer": {**cloud, "model": ""}}
+    assert plugin._lane_of(stale) == "mixed"
+
+
 # ── status ──────────────────────────────────────────────────────────────────
 
 
@@ -53,7 +63,7 @@ def test_switch_to_cloud_sends_the_whole_body_and_probes(plugin, vera):
     res = run(plugin, vera, "cloud")
     assert res == {"ok": True, "lane": "cloud", "main": "claude-sonnet-5-5", "detail": "switched, probe ok"}
     assert vera.posts == [{"config": plugin.LANES["cloud"]}]
-    assert vera.config["pr_reviewer"]["model"] == "protolabs/cloud"
+    assert vera.config["pr_reviewer"]["model"] == "claude-sonnet-5-5"
     assert vera.config["model"]["temperature"] == 0.2  # untouched keys survive
 
 
