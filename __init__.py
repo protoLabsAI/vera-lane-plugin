@@ -2,7 +2,7 @@
 
 Lane bodies mirror ``LANES`` in protoLabsAI/qaEngineer/scripts/vera_lane.py — that file is the
 source of truth; update this copy if it changes. Always send the WHOLE body: a half-edit
-(model.name only) leaves the structural engine on local and makes the cloud verifier fail closed.
+(model.name only, or the panel model without its endpoint) makes every structural pass fail.
 """
 
 import asyncio
@@ -19,11 +19,15 @@ log = logging.getLogger("protoagent.plugins.vera-lane")
 LANES = {
     "local": {
         "model": {"name": "protolabs/smart", "provider": "openai", "reasoning_effort": ""},
-        "pr_reviewer": {"model": ""},
+        "pr_reviewer": {"model": "", "gateway_base_url": "", "gateway_api_key_env": ""},
     },
     "cloud": {
         "model": {"name": "claude-sonnet-5-5", "provider": "anthropic-oauth", "reasoning_effort": ""},
-        "pr_reviewer": {"model": "protolabs/cloud"},
+        "pr_reviewer": {
+            "model": "claude-sonnet-5-5",
+            "gateway_base_url": "http://127.0.0.1:7870/api/models/anthropic-oauth/v1",
+            "gateway_api_key_env": "A2A_AUTH_TOKEN",
+        },
     },
 }
 
@@ -124,7 +128,7 @@ def register(registry):
         """Report or switch Vera's (the fleet QA reviewer's) model lane. lane: status | local | cloud.
 
         local = protolabs/smart on the homelab (her normal lane). cloud = Claude Sonnet 5.5 on the
-        Claude subscription, with DeepSeek (protolabs/cloud) for her gateway-only panel parts.
+        Claude subscription for the whole panel, through her own Claude endpoint.
         Use when the operator asks to move Vera to local or cloud, or the local lane is down.
         A review already running finishes on its lane; the next review uses the new one. No restart.
         The cloud lane burns the 7-day Claude quota fast (her full panel once used it in ~2 days):

@@ -7,7 +7,7 @@ the reviewer's operator API and needs no restart.
 | lane | main model | gateway-only panel parts (structural engine, base verifier) |
 |---|---|---|
 | `local` (normal) | `protolabs/smart` | local |
-| `cloud` | `claude-sonnet-5-5` on a Claude subscription | DeepSeek (`protolabs/cloud`) |
+| `cloud` | `claude-sonnet-5-5` on a Claude subscription | `claude-sonnet-5-5` through the reviewer's own Claude endpoint |
 
 The model names are fixed in `LANES` in `__init__.py`. Edit them to match your gateway.
 
